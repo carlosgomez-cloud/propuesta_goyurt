@@ -147,7 +147,7 @@ body.locked > :not(#accessGate){display:none !important;}
 <div class="jeeves-mark"><img src="jeeves-logo.png" alt="Jeeves"/></div>
 <div class="client-logo-badge"><img src="goyurt-logo.png" alt="Goyurt"/></div>
 </div>
-<span class="pill">Propuesta Comercial · Plan Gold · Diciembre 2026</span>
+<span class="pill">Precotización · Plan Gold · Diciembre 2026</span>
 <h1>Tarjetas corporativas, legalización automática y pagos a proveedores con dispersión a cuentas — en una sola plataforma.</h1>
 <p class="lead">40 tarjetas con línea de crédito a 37 días, legalización de gastos con aprobaciones y centros de costo conectados a Siesa Enterprise, y pagos masivos a proveedores y servicios. Preparado para Víctor Rodríguez, Finanzas · Goyurt.</p>
 <div class="stat-row">
@@ -194,7 +194,7 @@ body.locked > :not(#accessGate){display:none !important;}
 </div>
 <div class="field">
 <label>Valor Anual del Plan (USD)</label>
-<input type="number" id="valorPlanUSD" value="6000" step="500" />
+<input type="number" id="valorPlanUSD" value="4000" step="500" />
 </div>
 <div class="field">
 <label>TRM del día (COP/USD)</label>
@@ -266,9 +266,8 @@ body.locked > :not(#accessGate){display:none !important;}
 </div>
 
 <h3 style="font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin:22px 0 4px;">🏆 ROE — Retorno de la inversión en la plataforma</h3>
-<div class="roe-grid">
+<div class="roe-grid" style="grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto;">
 <div class="roe-card"><div class="label">Primer año</div><div class="value" id="outROE1">—</div><div class="sub" id="outROE1sub">&nbsp;</div></div>
-<div class="roe-card"><div class="label">A partir del segundo año</div><div class="value" id="outROE2">—</div><div class="sub" id="outROE2sub">&nbsp;</div></div>
 </div>
 </div>
 </div>
@@ -291,11 +290,12 @@ body.locked > :not(#accessGate){display:none !important;}
 <!-- PROPUESTA / COTIZACION -->
 <section style="border-bottom:none;">
 <div class="wrap">
-<h2><span class="tag">Cotización</span>Plan Gold para Goyurt</h2>
+<h2><span class="tag">Precotización</span>Plan Gold para Goyurt</h2>
+<p>Precotización inicial con base en lo conversado; la ajustamos a medida que avancemos y se defina el cupo.</p>
 <div class="grid grid-2">
 <div class="card">
 <h3 style="font-size:14px;">Plataforma</h3>
-<div class="quote-big">USD 6.000 / año</div>
+<div class="quote-big">USD 4.000 / año</div>
 <p style="font-size:13px;margin-bottom:10px;">≈ <span id="quoteCOP">—</span> a la TRM del día</p>
 <ul>
 <li><b>40 tarjetas</b> corporativas físicas y virtuales</li>
@@ -379,11 +379,8 @@ document.getElementById('outNetoY1sub').textContent = 'Menos costo de plataforma
 document.getElementById('outNetoY2sub').textContent = 'Menos costo de plataforma (' + fmtCOP(costoAnualCOP) + ') = ' + fmtCOP(netoY2) + ' neto';
 
 const roe1 = costoAnualCOP > 0 ? netoY1 / costoAnualCOP * 100 : 0;
-const roe2 = costoAnualCOP > 0 ? netoY2 / costoAnualCOP * 100 : 0;
 document.getElementById('outROE1').textContent = fmtPct(roe1);
-document.getElementById('outROE2').textContent = fmtPct(roe2);
 document.getElementById('outROE1sub').textContent = 'Ahorro ' + fmtCOP(ahorroY1) + ' vs. costo ' + fmtCOP(costoAnualCOP);
-document.getElementById('outROE2sub').textContent = 'Ahorro ' + fmtCOP(ahorroY2) + ' vs. costo ' + fmtCOP(costoAnualCOP);
 document.getElementById('quoteCOP').textContent = fmtCOP(costoAnualCOP);
 }
 
